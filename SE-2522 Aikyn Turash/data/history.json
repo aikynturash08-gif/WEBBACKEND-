@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000254015",
+    "author": "Aikyn Turash, 254015 (seed record)",
+    "input": {
+      "gross": 200000
+    },
+    "result": {
+      "pension": 20000,
+      "medical": 4000,
+      "standardDeduction": 44000,
+      "taxableIncome": 132000,
+      "incomeTax": 13200,
+      "netSalary": 162800,
+      "category": "taxable"
+    },
+    "createdAt": "2026-12-14T00:00:00.000Z"
+  },
+  {
+    "id": "aef80f05-8ada-4ca7-b0fc-245428320490",
+    "input": {
+      "gross": 10000
+    },
+    "result": {
+      "pension": 1000,
+      "medical": 200,
+      "standardDeduction": 44000,
+      "taxableIncome": 0,
+      "incomeTax": 0,
+      "netSalary": 8800,
+      "category": "tax-free"
+    },
+    "createdAt": "2026-12-14T18:23:02.573Z"
+  },
+  {
+    "id": "d1339344-3677-489a-9eb3-7c0c4ff820f1",
+    "input": {
+      "gross": 300000
+    },
+    "result": {
+      "pension": 30000,
+      "medical": 6000,
+      "standardDeduction": 44000,
+      "taxableIncome": 220000,
+      "incomeTax": 22000,
+      "netSalary": 242000,
+      "category": "taxable"
+    },
+    "createdAt": "2026-12-14T18:46:19.741Z"
+  }
+]

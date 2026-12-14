@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Net Salary Calculator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Net Salary Calculator</h1>
+    <p>Simplified educational model.</p>
+    {{errors}}
+    <form method="post" action="/calculate">
+      <label for="gross">Gross monthly salary (KZT)</label>
+      <input id="gross" name="gross" type="number" min="1" max="10000000" step="0.01" value="{{gross}}" required>
+      <button type="submit">Calculate</button>
+    </form>
+    <p><a href="/history">History</a> · <a href="/about">About</a></p>
+  </main>
+  <footer>Aikyn Turash · Student ID 254015</footer>
+</body>
+</html>

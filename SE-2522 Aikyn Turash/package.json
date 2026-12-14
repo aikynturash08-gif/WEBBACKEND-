@@ -1,0 +1,12 @@
+{
+  "name": "wt2-19-turash",
+  "version": "1.0.0",
+  "description": "A1: net salary calculator on plain Node.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {}
+}
