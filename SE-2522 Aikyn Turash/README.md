@@ -1,4 +1,4 @@
-# wt2-19-turash
+# SE-2522 Aikyn Turash
 
 Variant 19: **Job Board and Internships**. A1: net salary calculator on plain Node.js (no Express).
 Author: Aikyn Turash, 254015.
