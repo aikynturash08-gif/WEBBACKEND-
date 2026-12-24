@@ -1,0 +1,18 @@
+{
+  "name": "assignment2-express-mvc-v19",
+  "version": "1.0.0",
+  "description": "Variant 19 Job Board and Internships with Express 5 and MVC",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

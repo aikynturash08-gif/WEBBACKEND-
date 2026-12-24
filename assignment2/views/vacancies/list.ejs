@@ -1,0 +1,99 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+  <h1>Vacancies</h1>
+  <a href="/vacancies/new" class="btn btn-primary">+ Add Vacancy</a>
+</div>
+
+<% if (message) { %>
+  <div class="alert alert-success"><%= message %></div>
+<% } %>
+
+<form method="GET" action="/vacancies" class="filter-bar card">
+  <div class="field">
+    <label for="q">Search</label>
+    <input id="q" name="q" type="text" placeholder="Title, company, city..." value="<%= filters.q %>">
+  </div>
+  <div class="field">
+    <label for="employment">Employment</label>
+    <select id="employment" name="employment">
+      <option value="">All types</option>
+      <% employments.forEach((emp) => { %>
+        <option value="<%= emp %>" <%= filters.employment === emp ? 'selected' : '' %>><%= emp %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="field">
+    <label for="sort">Sort by</label>
+    <select id="sort" name="sort">
+      <% sortFields.forEach((sf) => { %>
+        <option value="<%= sf %>" <%= filters.sort === sf ? 'selected' : '' %>><%= sf %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="field">
+    <label for="order">Order</label>
+    <select id="order" name="order">
+      <option value="asc" <%= filters.order === 'asc' ? 'selected' : '' %>>Ascending</option>
+      <option value="desc" <%= filters.order === 'desc' ? 'selected' : '' %>>Descending</option>
+    </select>
+  </div>
+  <div class="field field-actions">
+    <button type="submit" class="btn btn-primary">Apply</button>
+    <a href="/vacancies" class="btn btn-secondary">Reset</a>
+  </div>
+</form>
+
+<% if (vacancies.length === 0) { %>
+  <div class="card empty-state">
+    <p>No vacancies matched your filters.</p>
+  </div>
+<% } else { %>
+  <div class="table-wrap card">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Company</th>
+          <th>City</th>
+          <th>Type</th>
+          <th>Salary</th>
+          <th>Remote</th>
+          <th>Deadline</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% vacancies.forEach((v) => { %>
+          <tr>
+            <td><a href="/vacancies/<%= v.id %>"><%= v.title %></a></td>
+            <td><%= v.company %></td>
+            <td><%= v.city %></td>
+            <td><span class="badge"><%= v.employment %></span></td>
+            <td><%= v.salaryFrom %> – <%= v.salaryTo %></td>
+            <td><%= v.remote ? 'Yes' : 'No' %></td>
+            <td><%= v.deadline %></td>
+            <td class="actions-cell">
+              <a href="/vacancies/<%= v.id %>/edit" class="btn btn-small btn-secondary">Edit</a>
+              <form method="POST" action="/vacancies/<%= v.id %>/delete" class="inline-form delete-form">
+                <button type="submit" class="btn btn-small btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination">
+    <span>Page <%= pagination.page %> of <%= pagination.totalPages %> (<%= pagination.total %> items)</span>
+    <div class="pagination-links">
+      <% if (pagination.hasPrev) { %>
+        <a class="btn btn-small btn-secondary" href="/vacancies?q=<%= encodeURIComponent(filters.q) %>&employment=<%= encodeURIComponent(filters.employment) %>&sort=<%= encodeURIComponent(filters.sort) %>&order=<%= encodeURIComponent(filters.order) %>&page=<%= pagination.page - 1 %>&limit=<%= pagination.limit %>">Previous</a>
+      <% } %>
+      <% if (pagination.hasNext) { %>
+        <a class="btn btn-small btn-secondary" href="/vacancies?q=<%= encodeURIComponent(filters.q) %>&employment=<%= encodeURIComponent(filters.employment) %>&sort=<%= encodeURIComponent(filters.sort) %>&order=<%= encodeURIComponent(filters.order) %>&page=<%= pagination.page + 1 %>&limit=<%= pagination.limit %>">Next</a>
+      <% } %>
+    </div>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

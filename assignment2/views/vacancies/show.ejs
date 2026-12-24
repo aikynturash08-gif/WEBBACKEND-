@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+  <h1><%= vacancy.title %></h1>
+  <div class="header-actions">
+    <a href="/vacancies/<%= vacancy.id %>/edit" class="btn btn-primary">Edit</a>
+    <form method="POST" action="/vacancies/<%= vacancy.id %>/delete" class="inline-form delete-form">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+</div>
+
+<% if (message) { %>
+  <div class="alert alert-success"><%= message %></div>
+<% } %>
+
+<section class="card">
+  <dl class="details-list">
+    <div><dt>Company</dt><dd><%= vacancy.company %></dd></div>
+    <div><dt>City</dt><dd><%= vacancy.city %></dd></div>
+    <div><dt>Employment</dt><dd><span class="badge"><%= vacancy.employment %></span></dd></div>
+    <div><dt>Salary Range</dt><dd><%= vacancy.salaryFrom %> – <%= vacancy.salaryTo %></dd></div>
+    <div><dt>Remote</dt><dd><%= vacancy.remote ? 'Yes' : 'No' %></dd></div>
+    <div><dt>Deadline</dt><dd><%= vacancy.deadline %></dd></div>
+    <div><dt>ID</dt><dd><code><%= vacancy.id %></code></dd></div>
+    <div><dt>Created At</dt><dd><%= vacancy.createdAt %></dd></div>
+    <div><dt>Updated At</dt><dd><%= vacancy.updatedAt %></dd></div>
+  </dl>
+</section>
+
+<p class="mt-1"><a href="/vacancies" class="btn btn-secondary">Back to Vacancies</a></p>
+<%- include('../partials/footer') %>

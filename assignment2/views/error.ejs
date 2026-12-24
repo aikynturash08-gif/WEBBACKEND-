@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<section class="card narrow error-box">
+  <p class="error-code"><%= status %></p>
+  <h1><%= errorName %></h1>
+  <p><%= message %></p>
+  <% if (fieldErrors) { %>
+    <ul class="error-list">
+      <% Object.entries(fieldErrors).forEach(([field, msg]) => { %>
+        <li><strong><%= field %>:</strong> <%= msg %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+  <div class="mt-1">
+    <a href="/vacancies" class="btn btn-primary">Back to Vacancies</a>
+    <a href="/" class="btn btn-secondary">Home</a>
+  </div>
+</section>
+<%- include('partials/footer') %>
