@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+<section class="card narrow">
+  <h1>Net Salary Calculator</h1>
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+  <form method="GET" action="/calculator" class="form-grid">
+    <div class="field">
+      <label for="gross">Gross Monthly Salary</label>
+      <input id="gross" name="gross" type="number" min="0" step="any" required value="<%= values.gross %>">
+    </div>
+    <div class="field">
+      <label for="deduction">Standard Deduction (config default: <%= values.deduction %>)</label>
+      <input id="deduction" name="deduction" type="number" min="0" step="any" value="<%= values.deduction %>">
+    </div>
+    <div class="field-full form-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+    </div>
+  </form>
+
+  <% if (calculation) { %>
+    <div class="alert alert-success mt-1">
+      <dl class="details-list">
+        <div><dt>Gross Salary</dt><dd><%= calculation.gross %></dd></div>
+        <div><dt>Pension (10%)</dt><dd><%= calculation.pension %></dd></div>
+        <div><dt>Medical (2%)</dt><dd><%= calculation.medical %></dd></div>
+        <div><dt>Standard Deduction</dt><dd><%= calculation.standardDeduction %></dd></div>
+        <div><dt>Taxable Base</dt><dd><%= calculation.taxableBase %></dd></div>
+        <div><dt>Income Tax (10%)</dt><dd><%= calculation.incomeTax %></dd></div>
+        <div><dt>Net Salary</dt><dd><strong><%= calculation.netSalary %></strong></dd></div>
+      </dl>
+    </div>
+  <% } %>
+</section>
+<%- include('partials/footer') %>
