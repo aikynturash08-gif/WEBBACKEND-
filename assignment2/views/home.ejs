@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<section class="hero">
+  <h1>Job Board &amp; Internships</h1>
+  <p>Express 5 MVC application for managing vacancies and internships, with service-layer business rules, custom middleware, JSON API endpoints, and a net salary calculator.</p>
+  <div class="hero-actions">
+    <a href="/vacancies" class="btn btn-primary">Browse Vacancies</a>
+    <a href="/vacancies/new" class="btn btn-secondary">Post Vacancy</a>
+    <a href="/calculator" class="btn btn-secondary">Net Salary Calculator</a>
+  </div>
+</section>
+<section class="grid-3">
+  <div class="card">
+    <h3>Layered MVC</h3>
+    <p>Strict separation across routes, controllers, services, repository, and EJS views.</p>
+  </div>
+  <div class="card">
+    <h3>Search &amp; Filters</h3>
+    <p>Search by title, company, or city, filter by employment type, sort, and paginate.</p>
+  </div>
+  <div class="card">
+    <h3>JSON API</h3>
+    <p>Read-only endpoints at <code>/api/vacancies</code>, <code>/api/vacancies/:id</code>, and <code>/api/calculate</code>.</p>
+  </div>
+</section>
+<%- include('partials/footer') %>

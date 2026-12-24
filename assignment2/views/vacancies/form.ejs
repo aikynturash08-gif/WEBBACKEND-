@@ -1,0 +1,71 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+  <h1><%= mode === 'edit' ? 'Edit Vacancy' : 'Add Vacancy' %></h1>
+  <a href="/vacancies" class="btn btn-secondary">Back</a>
+</div>
+
+<% if (formError) { %>
+  <div class="alert alert-error"><%= formError %></div>
+<% } %>
+
+<form method="POST" action="<%= action %>" class="card form-grid" novalidate>
+  <div class="field">
+    <label for="title">Title *</label>
+    <input id="title" name="title" type="text" required minlength="2" maxlength="200" value="<%= vacancy.title || '' %>">
+    <% if (errors.title) { %><span class="field-error"><%= errors.title %></span><% } %>
+  </div>
+
+  <div class="field">
+    <label for="company">Company *</label>
+    <input id="company" name="company" type="text" required minlength="2" maxlength="140" value="<%= vacancy.company || '' %>">
+    <% if (errors.company) { %><span class="field-error"><%= errors.company %></span><% } %>
+  </div>
+
+  <div class="field">
+    <label for="city">City *</label>
+    <input id="city" name="city" type="text" required minlength="2" maxlength="100" value="<%= vacancy.city || '' %>">
+    <% if (errors.city) { %><span class="field-error"><%= errors.city %></span><% } %>
+  </div>
+
+  <div class="field">
+    <label for="employment">Employment *</label>
+    <select id="employment" name="employment" required>
+      <option value="">Select employment</option>
+      <% employments.forEach((emp) => { %>
+        <option value="<%= emp %>" <%= vacancy.employment === emp ? 'selected' : '' %>><%= emp %></option>
+      <% }) %>
+    </select>
+    <% if (errors.employment) { %><span class="field-error"><%= errors.employment %></span><% } %>
+  </div>
+
+  <div class="field">
+    <label for="salaryFrom">Salary From *</label>
+    <input id="salaryFrom" name="salaryFrom" type="number" required min="0" step="1" value="<%= vacancy.salaryFrom !== undefined ? vacancy.salaryFrom : '' %>">
+    <% if (errors.salaryFrom) { %><span class="field-error"><%= errors.salaryFrom %></span><% } %>
+  </div>
+
+  <div class="field">
+    <label for="salaryTo">Salary To *</label>
+    <input id="salaryTo" name="salaryTo" type="number" required min="0" step="1" value="<%= vacancy.salaryTo !== undefined ? vacancy.salaryTo : '' %>">
+    <% if (errors.salaryTo) { %><span class="field-error"><%= errors.salaryTo %></span><% } %>
+  </div>
+
+  <div class="field">
+    <label for="deadline">Deadline *</label>
+    <input id="deadline" name="deadline" type="date" required value="<%= vacancy.deadline || '' %>">
+    <% if (errors.deadline) { %><span class="field-error"><%= errors.deadline %></span><% } %>
+  </div>
+
+  <div class="field checkbox-field">
+    <label for="remote">
+      <input id="remote" name="remote" type="checkbox" value="true" <%= (vacancy.remote === true || vacancy.remote === 'true' || vacancy.remote === 'on') ? 'checked' : '' %>>
+      Remote position
+    </label>
+  </div>
+
+  <div class="field-full form-actions">
+    <button type="submit" class="btn btn-primary"><%= mode === 'edit' ? 'Save Changes' : 'Create Vacancy' %></button>
+    <a href="/vacancies" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>
